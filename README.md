@@ -9,19 +9,22 @@ this repository publishes the modular `code-correctness` skill for the open agen
 this project contains:
 
 - the top-level `code-correctness` orchestrator skill
-- a full lesson tree organized by theme
-- one lesson module per reel from the saved `s4.codes` series
-- a monolithic backup reference for broad tasks
+- eight progressively loaded theme references containing 47 lessons
+- one lesson per reel from the saved `s4.codes` series
+- a single discoverable skill entrypoint
 
 the skill is designed to review and refactor code by grounding the reasoning in explicit lesson intentions instead of generic clean-code slogans.
 
 ## lesson themes
 
-- `meaningful-names/`
-- `functions/`
-- `comments/`
-- `formatting/`
-- `objects-and-data/`
+- `references/meaningful-names.md`
+- `references/functions.md`
+- `references/comments.md`
+- `references/formatting.md`
+- `references/objects-and-data.md`
+- `references/error-handling.md`
+- `references/boundaries.md`
+- `references/unit-tests.md`
 
 ## repository layout
 
@@ -30,12 +33,15 @@ skills/
   code-correctness/
     SKILL.md
     README.md
-    meaningful-names/
-    functions/
-    comments/
-    formatting/
-    objects-and-data/
     references/
+      meaningful-names.md
+      functions.md
+      comments.md
+      formatting.md
+      objects-and-data.md
+      error-handling.md
+      boundaries.md
+      unit-tests.md
 ```
 
 ## what it helps with
@@ -46,6 +52,9 @@ skills/
 - stale, noisy, or misleading comments
 - file structure and readability issues
 - weak abstraction boundaries
+- error-handling structure and null semantics
+- third-party wrappers and adapters
+- TDD, test readability, and safe behavior-preserving change
 - behavior-preserving refactors grounded in explicit lessons
 
 ## acknowledgements

@@ -2,24 +2,26 @@
 
 clean code is not about making code look expensive. it is about making code easier to trust.
 
-`code-correctness` is now organized as a modular skill tree.
+`code-correctness` is organized as one orchestrator skill with progressively loaded theme references.
 
-- the top-level `SKILL.md` is the orchestrator
-- the theme folders contain lesson modules
-- each lesson module is grounded in one reel from the `s4.codes` series
-- the old monolithic skill is preserved as a backup reference in `references/monolithic-backup.md`
+- the top-level `SKILL.md` is the only discoverable skill
+- eight files in `references/` contain 47 lessons
+- each lesson is grounded in one reel from the `s4.codes` series
 
 ## architecture
 
-the skill tree is organized by theme:
+the reference library is organized by theme:
 
-- `meaningful-names/`
-- `functions/`
-- `comments/`
-- `formatting/`
-- `objects-and-data/`
+- `references/meaningful-names.md`
+- `references/functions.md`
+- `references/comments.md`
+- `references/formatting.md`
+- `references/objects-and-data.md`
+- `references/error-handling.md`
+- `references/boundaries.md`
+- `references/unit-tests.md`
 
-the active entrypoint is `SKILL.md`. it tells the model to read the full lesson tree, then explain reviews and refactors using the intention of the most relevant lessons.
+the active entrypoint is `SKILL.md`. it routes the task to the smallest coherent set of themes, loads those references progressively, and explains reviews and refactors using the intention of the most relevant lessons.
 
 ## what it helps with
 
@@ -29,6 +31,9 @@ the active entrypoint is `SKILL.md`. it tells the model to read the full lesson 
 - stale, noisy, or misleading comments
 - file structure and readability issues
 - weak abstraction boundaries
+- error-handling structure and null semantics
+- third-party wrappers and adapters
+- TDD, test readability, and safe behavior-preserving change
 - code that is technically fine but annoying to read or risky to change
 
 ## what it does differently
@@ -37,7 +42,7 @@ the active entrypoint is `SKILL.md`. it tells the model to read the full lesson 
 - it treats the lessons as a complementary system, not isolated tips
 - it keeps restraint as a valid outcome
 - it respects framework idioms and hot paths
-- it keeps the old monolithic version as a fallback instead of throwing it away
+- it spends context on relevant themes instead of loading every transcript for every task
 
 ## acknowledgements
 
@@ -100,13 +105,15 @@ use it when the task is about improving existing code, especially if the user sa
 
 ## files
 
-- `SKILL.md` - main orchestrator skill
-- `meaningful-names/*/SKILL.md` - lesson modules for naming
-- `functions/*/SKILL.md` - lesson modules for function design
-- `comments/*/SKILL.md` - lesson modules for comments
-- `formatting/*/SKILL.md` - lesson modules for file and layout structure
-- `objects-and-data/*/SKILL.md` - lesson modules for abstraction and design choices
-- `references/monolithic-backup.md` - previous all-in-one version kept as backup
+- `SKILL.md` - main orchestrator and theme router
+- `references/meaningful-names.md` - seven naming lessons
+- `references/functions.md` - twelve function-design lessons
+- `references/comments.md` - ten comment lessons
+- `references/formatting.md` - three formatting lessons
+- `references/objects-and-data.md` - four object-and-data lessons
+- `references/error-handling.md` - five error-handling lessons
+- `references/boundaries.md` - two boundary lessons
+- `references/unit-tests.md` - four unit-testing lessons
 - `README.md` - overview and install notes
 
 ## open source
