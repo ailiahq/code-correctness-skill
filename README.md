@@ -69,7 +69,7 @@ skills/
 
 the modular lesson tree is based on the public `s4.codes` clean-code reel series.
 
-- instagram: `https://instagram.com/s4.codes`
+- instagram: https://instagram.com/s4.codes
 - the saved reel descriptions and transcriptions are used as lesson source material
 - the tree is intended to keep growing as more videos in the series come out
 
@@ -102,6 +102,6 @@ yes, this project is open source.
 
 ## support
 
-- website: https://koik.com.br
+- website: https://ailia.si
 - github: https://github.com/ailiahq/code-correctness-skill
-- email: oi@koik.com.br
+- email: hi@ailia.si
