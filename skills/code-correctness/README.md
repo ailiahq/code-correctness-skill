@@ -5,7 +5,7 @@ clean code is not about making code look expensive. it is about making code easi
 `code-correctness` is organized as one orchestrator skill with progressively loaded theme references.
 
 - the top-level `SKILL.md` is the only discoverable skill
-- eight files in `references/` contain 47 lessons
+- twelve files in `references/` contain 72 lessons
 - each lesson is grounded in one reel from the `s4.codes` series
 
 ## architecture
@@ -20,6 +20,10 @@ the reference library is organized by theme:
 - `references/error-handling.md`
 - `references/boundaries.md`
 - `references/unit-tests.md`
+- `references/function-design.md`
+- `references/classes.md`
+- `references/solid.md`
+- `references/design-patterns.md`
 
 the active entrypoint is `SKILL.md`. it routes the task to the smallest coherent set of themes, loads those references progressively, and explains reviews and refactors using the intention of the most relevant lessons.
 
@@ -34,6 +38,7 @@ the active entrypoint is `SKILL.md`. it routes the task to the smallest coherent
 - error-handling structure and null semantics
 - third-party wrappers and adapters
 - TDD, test readability, and safe behavior-preserving change
+- class responsibilities, SOLID principles, and when a design pattern earns its place
 - code that is technically fine but annoying to read or risky to change
 
 ## what it does differently
@@ -107,13 +112,17 @@ use it when the task is about improving existing code, especially if the user sa
 
 - `SKILL.md` - main orchestrator and theme router
 - `references/meaningful-names.md` - seven naming lessons
-- `references/functions.md` - twelve function-design lessons
+- `references/functions.md` - twelve function lessons
 - `references/comments.md` - ten comment lessons
 - `references/formatting.md` - three formatting lessons
 - `references/objects-and-data.md` - four object-and-data lessons
 - `references/error-handling.md` - five error-handling lessons
 - `references/boundaries.md` - two boundary lessons
-- `references/unit-tests.md` - four unit-testing lessons
+- `references/unit-tests.md` - six unit-testing lessons
+- `references/function-design.md` - three function context and naming lessons
+- `references/classes.md` - six class design lessons
+- `references/solid.md` - eight SOLID lessons
+- `references/design-patterns.md` - six design pattern lessons
 - `README.md` - overview and install notes
 
 ## open source

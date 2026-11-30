@@ -1,10 +1,10 @@
 ---
 name: code-correctness
-description: Use this skill whenever the user wants a code review or refactor focused on readability, naming, functions, comments, formatting, file organization, duplication, side effects, object-versus-data design, error handling, third-party boundaries, unit tests, or TDD. Route the task to the relevant lessons from the s4.codes curriculum and explain changes through lesson intentions rather than generic clean-code slogans, while preserving behavior unless the user asks otherwise.
+description: Use this skill whenever the user wants a code review or refactor focused on readability, naming, functions, comments, formatting, file organization, duplication, side effects, object-versus-data design, error handling, third-party boundaries, unit tests, TDD, function context and naming, class responsibilities, SOLID principles, or design patterns such as factory, builder, singleton, and adapter. Route the task to the relevant lessons from the s4.codes curriculum and explain changes through lesson intentions rather than generic clean-code slogans, while preserving behavior unless the user asks otherwise.
 license: GPL-3.0
 metadata:
   authors: "koi"
-  version: "0.3.0"
+  version: "0.4.0"
   website: "https://koik.com.br"
   github: "https://github.com/koikbr/code-correctness-skill"
   support: "mailto:oi@koik.com.br"
@@ -50,6 +50,10 @@ Select from these references:
 - `references/error-handling.md`
 - `references/boundaries.md`
 - `references/unit-tests.md`
+- `references/function-design.md`
+- `references/classes.md`
+- `references/solid.md`
+- `references/design-patterns.md`
 
 Read each selected reference completely. A focused task should usually need one or two themes. A broad codebase audit may justify more, but expand theme by theme as the evidence demands rather than loading the full curriculum by default.
 
@@ -201,7 +205,7 @@ Intention:
 Reference:
 - `references/unit-tests.md`
 
-Relevant lessons include The Three Laws of TDD, Keep Your Tests Clean, Tests Enable the -ilities, and Writing Clean Tests.
+Relevant lessons include The Three Laws of TDD, Keep Your Tests Clean, Tests Enable the -ilities, Writing Clean Tests, One Concept Per Test, and F.I.R.S.T.
 
 Typical triggers:
 - test-driven development
@@ -209,6 +213,85 @@ Typical triggers:
 - skipped or unreadable tests
 - fear of refactoring legacy code
 - arrange-act-assert or given-when-then structure
+- one test asserting several unrelated behaviors
+- slow, order-dependent, flaky, or log-reading tests
+
+### `function-design/`
+Use when the problem is about where a function lives and what it is called: public helpers that leak out of their context, names that restate the implementation, or name length that doesn't fit the scope.
+
+Intention:
+- Make the public/private boundary a statement about what is allowed to change.
+- Name functions for why you call them, at a length set by how many neighbours they must be told apart from.
+
+Reference:
+- `references/function-design.md`
+
+Relevant lessons include Function Contexts, Naming Altitude, and Name Length.
+
+Typical triggers:
+- other modules calling an internal helper
+- function names that describe the mechanics
+- long names on widely used functions, or vague names among similar helpers
+
+### `classes/`
+Use when the problem is about class responsibilities and boundaries: names that need "and" or a catch-all suffix, methods that live away from their data, long functions that hide classes, workflow mixed with detail, speculative refactoring, or splitting past the point of usefulness.
+
+Intention:
+- Keep logic with the data it uses and give each class one honest name.
+- Reshape code for real requirements and stop splitting when the next class no longer earns its place.
+
+Reference:
+- `references/classes.md`
+
+Relevant lessons include Naming Pressure, Feature Envy, Hidden Classes, Policy and Detail, Prefactoring, and Overengineering.
+
+Typical triggers:
+- Manager, Processor, Helper, or Data classes
+- a method whose arguments all come from one object
+- a long function where every block mutates the same locals
+- orchestration code with inline calculations
+- refactoring for a requirement that hasn't arrived
+- too many tiny classes
+
+### `solid/`
+Use when the problem is about the SOLID principles: classes changing for several actors, edits to working code for every new type, subclasses that break parent behavior, fat interfaces, or high-level code tied to infrastructure.
+
+Intention:
+- Give each class one actor to answer to, and extend behavior with new code instead of edits.
+- Keep inheritance and interfaces honest to their callers, and point dependencies at abstractions only where change actually happens.
+
+Reference:
+- `references/solid.md`
+
+Relevant lessons include Single Responsibility Principle, A Reason to Change, Why SRP Matters, Open-Closed Principle, Strategic Closure, Liskov Substitution Principle, Interface Segregation Principle, and Dependency Inversion Principle.
+
+Typical triggers:
+- does this class violate SRP
+- type checks repeated across functions
+- instanceof checks or subclasses that throw
+- interfaces with stub methods
+- pages or services querying the database directly
+- how far should this abstraction go
+
+### `design-patterns/`
+Use when the problem is about creating objects or fitting interfaces: choosing which class to instantiate, keeping families of objects consistent, constructors with many optional settings, repeated configuration, a single shared instance, or an incompatible interface.
+
+Intention:
+- Move creation decisions and interface translation into one place so the code that uses objects stays stable.
+- Reach for a pattern only when the problem it solves is present in the code.
+
+Reference:
+- `references/design-patterns.md`
+
+Relevant lessons include Factory, Abstract Factory, Builder, Prototype, Singleton, and Adapter.
+
+Typical triggers:
+- branching on a type to pick a constructor
+- mismatched platform or theme components
+- constructors with long optional argument lists
+- objects rebuilt from the same settings everywhere
+- state that must be shared app-wide
+- converting a library's data at every call site
 
 ## Using the full curriculum
 
@@ -242,6 +325,24 @@ Common combinations:
 - Unit Tests / Tests Enable the -ilities + Functions / The Writing Process
   When tests provide the safety needed to rewrite messy but working code.
 
+- Classes / Hidden Classes + Functions / Short
+  When a long function can't be split by length because its blocks share state.
+
+- SOLID / A Reason to Change + Classes / Naming Pressure
+  When a class name needs "and" and the actors behind each half are different.
+
+- SOLID / Open-Closed Principle + Functions / Switch Statements + Design Patterns / Factory
+  When type checks spread through the code and creation needs one home.
+
+- SOLID / Dependency Inversion Principle + Boundaries / Wrap Third-Party Code
+  When high-level code depends directly on a database, SDK, or provider.
+
+- Design Patterns / Adapter + Boundaries / The Adapter Pattern
+  When an external interface doesn't match the one the application already uses.
+
+- Classes / Prefactoring + Classes / Overengineering + SOLID / Strategic Closure
+  When deciding whether an abstraction is earned now or speculative.
+
 ## How to explain changes
 
 When recommending or making a change:
@@ -272,5 +373,6 @@ Do not mention lesson names mechanically. Mention them when they help anchor the
 
 - Do not load many lesson modules just because they exist.
 - Do not use lesson references as permission to over-refactor.
+- Do not introduce a design pattern or extra class unless the code shows the problem it solves; Classes / Overengineering and the Factory lesson both say when to skip it.
 - If the code is already clear and honest, say so.
 - If two lessons point in different directions, explain the tradeoff instead of pretending there is one obvious answer.

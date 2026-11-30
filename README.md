@@ -9,7 +9,7 @@ this repository publishes the modular `code-correctness` skill for the open agen
 this project contains:
 
 - the top-level `code-correctness` orchestrator skill
-- eight progressively loaded theme references containing 47 lessons
+- twelve progressively loaded theme references containing 72 lessons
 - one lesson per reel from the saved `s4.codes` series
 - a single discoverable skill entrypoint
 
@@ -25,6 +25,10 @@ the skill is designed to review and refactor code by grounding the reasoning in 
 - `references/error-handling.md`
 - `references/boundaries.md`
 - `references/unit-tests.md`
+- `references/function-design.md`
+- `references/classes.md`
+- `references/solid.md`
+- `references/design-patterns.md`
 
 ## repository layout
 
@@ -42,6 +46,10 @@ skills/
       error-handling.md
       boundaries.md
       unit-tests.md
+      function-design.md
+      classes.md
+      solid.md
+      design-patterns.md
 ```
 
 ## what it helps with
