@@ -64,19 +64,19 @@ thanks to `s4.codes` for publishing the series and making the principles concret
 ### direct from github
 
 ```bash
-npx skills add koikbr/code-correctness-skill
+npx skills add ailiahq/code-correctness-skill
 ```
 
 list what the repo exposes:
 
 ```bash
-npx skills add koikbr/code-correctness-skill --list
+npx skills add ailiahq/code-correctness-skill --list
 ```
 
 install only this skill explicitly:
 
 ```bash
-npx skills add koikbr/code-correctness-skill --skill code-correctness
+npx skills add ailiahq/code-correctness-skill --skill code-correctness
 ```
 
 ### manual
@@ -130,12 +130,12 @@ use it when the task is about improving existing code, especially if the user sa
 yes, this is open source.
 
 - license: `GPL-3.0`
-- repo: `https://github.com/koikbr/code-correctness-skill`
+- repo: `https://github.com/ailiahq/code-correctness-skill`
 
 ## support
 
 - website: https://koik.com.br
-- github: https://github.com/koikbr/code-correctness-skill
+- github: https://github.com/ailiahq/code-correctness-skill
 - email: oi@koik.com.br
 
 ## author

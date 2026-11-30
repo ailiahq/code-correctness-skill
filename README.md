@@ -78,19 +78,19 @@ thanks to `s4.codes` for publishing the series and making the principles concret
 ## install
 
 ```bash
-npx skills add koikbr/code-correctness-skill
+npx skills add ailiahq/code-correctness-skill
 ```
 
 list the available skill before installing:
 
 ```bash
-npx skills add koikbr/code-correctness-skill --list
+npx skills add ailiahq/code-correctness-skill --list
 ```
 
 install only `code-correctness`:
 
 ```bash
-npx skills add koikbr/code-correctness-skill --skill code-correctness
+npx skills add ailiahq/code-correctness-skill --skill code-correctness
 ```
 
 ## open source
@@ -98,10 +98,10 @@ npx skills add koikbr/code-correctness-skill --skill code-correctness
 yes, this project is open source.
 
 - license: `GPL-3.0`
-- repository: `https://github.com/koikbr/code-correctness-skill`
+- repository: `https://github.com/ailiahq/code-correctness-skill`
 
 ## support
 
 - website: https://koik.com.br
-- github: https://github.com/koikbr/code-correctness-skill
+- github: https://github.com/ailiahq/code-correctness-skill
 - email: oi@koik.com.br

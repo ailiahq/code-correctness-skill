@@ -4,9 +4,9 @@ description: Use this skill whenever the user wants a code review or refactor fo
 license: GPL-3.0
 metadata:
   authors: "koi"
-  version: "0.4.0"
+  version: "0.4.1"
   website: "https://koik.com.br"
-  github: "https://github.com/koikbr/code-correctness-skill"
+  github: "https://github.com/ailiahq/code-correctness-skill"
   support: "mailto:oi@koik.com.br"
 ---
 
